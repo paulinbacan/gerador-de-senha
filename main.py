@@ -1,99 +1,144 @@
 
-import math
-import string
-import secrets
 
+# PROJETO: SEGURANCA DIGITAL
+# MATEMATICA DAS SENHAS
+
+# Funcao para analisar uma senha
 def analisar_senha(senha):
+
     tamanho = len(senha)
 
-    caracteres = 0
+    maiuscula = False
+    minuscula = False
+    numero = False
+    simbolo = False
 
-    if any(c.islower() for c in senha):
-        caracteres += 26
+    # Verificando os caracteres da senha
+    for caractere in senha:
 
-    if any(c.isupper() for c in senha):
-        caracteres += 26
+        if caractere.isupper():
+            maiuscula = True
 
-    if any(c.isdigit() for c in senha):
-        caracteres += 10
+        elif caractere.islower():
+            minuscula = True
 
-    if any(c in string.punctuation for c in senha):
-        caracteres += len(string.punctuation)
+        elif caractere.isdigit():
+            numero = True
 
-    print("\n===== ANÁLISE DA SENHA =====")
+        else:
+            simbolo = True
 
-    print(f"Tamanho da senha: {tamanho}")
-    print(f"Conjunto de caracteres: {caracteres}")
+    # Calculando a quantidade de caracteres possiveis
+    quantidade = 0
 
-    if caracteres > 0:
-        combinacoes = caracteres ** tamanho
+    if maiuscula:
+        quantidade = quantidade + 26
 
-        print(f"Possibilidades matemáticas: {combinacoes:,}")
+    if minuscula:
+        quantidade = quantidade + 26
 
+    if numero:
+        quantidade = quantidade + 10
+
+    if simbolo:
+        quantidade = quantidade + 32
+
+    # Calculando as possibilidades matematicas
+    possibilidades = quantidade ** tamanho
+
+    print("\n===== RESULTADO DA ANALISE =====")
+
+    print("Tamanho da senha:", tamanho)
+    print("Caracteres disponiveis:", quantidade)
+    print("Possibilidades matematicas:", possibilidades)
+
+    # Classificando a senha
     if tamanho < 8:
-        print("Segurança: FRACA")
-    elif tamanho < 12:
-        print("Segurança: MÉDIA")
-    elif caracteres >= 62 and tamanho >= 12:
-        print("Segurança: FORTE")
-    else:
-        print("Segurança: BOA")
+        print("Nivel de seguranca: FRACO")
 
-    print("\nSugestões:")
+    elif tamanho < 12:
+        print("Nivel de seguranca: MEDIO")
+
+    elif quantidade >= 62:
+        print("Nivel de seguranca: FORTE")
+
+    else:
+        print("Nivel de seguranca: BOM")
+
+    # Sugestoes para melhorar a senha
+    print("\nSugestoes:")
 
     if tamanho < 12:
-        print("- Utilize pelo menos 12 caracteres.")
+        print("- Aumente o tamanho da senha.")
 
-    if not any(c.isupper() for c in senha):
-        print("- Adicione letras maiúsculas.")
+    if not maiuscula:
+        print("- Utilize letras maiusculas.")
 
-    if not any(c.islower() for c in senha):
-        print("- Adicione letras minúsculas.")
+    if not minuscula:
+        print("- Utilize letras minusculas.")
 
-    if not any(c.isdigit() for c in senha):
-        print("- Adicione números.")
+    if not numero:
+        print("- Adicione numeros.")
 
-    if not any(c in string.punctuation for c in senha):
-        print("- Adicione símbolos especiais.")
-
-
-def gerar_senha(tamanho=16):
-    caracteres = (
-        string.ascii_letters
-        + string.digits
-        + string.punctuation
-    )
-
-    return ''.join(
-        secrets.choice(caracteres)
-        for _ in range(tamanho)
-    )
+    if not simbolo:
+        print("- Adicione simbolos.")
 
 
-print("===================================")
-print("   SEGURANÇA DIGITAL")
-print("   A MATEMÁTICA DAS SENHAS")
-print("===================================")
+# Funcao principal do programa
+def menu():
 
-while True:
-    print("\n1 - Analisar uma senha")
-    print("2 - Gerar uma senha segura")
-    print("3 - Sair")
+    print("==============================")
+    print("       SEGURANCA DIGITAL")
+    print("    A MATEMATICA DAS SENHAS")
+    print("==============================")
 
-    opcao = input("\nEscolha uma opção: ")
+    while True:
 
-    if opcao == "1":
-        senha = input("Digite uma senha para analisar: ")
-        analisar_senha(senha)
+        print("\nEscolha uma opcao:")
+        print("1 - Analisar senha")
+        print("2 - Entender a matematica")
+        print("3 - Sair")
 
-    elif opcao == "2":
-        senha = gerar_senha()
-        print("\nSenha gerada:", senha)
-        print("Guarde-a em um gerenciador de senhas seguro.")
+        opcao = input("\nDigite sua escolha: ")
 
-    elif opcao == "3":
-        print("Obrigado por utilizar o programa!")
-        break
+        if opcao == "1":
 
-    else:
-        print("Opção inválida!")
+            senha = input("Digite uma senha para analisar: ")
+
+            if senha == "":
+                print("Digite uma senha valida.")
+
+            else:
+                analisar_senha(senha)
+
+        elif opcao == "2":
+
+            print("\n===== MATEMATICA DAS SENHAS =====")
+
+            print("Formula: P = C elevado a N")
+
+            print("P = Quantidade de possibilidades")
+            print("C = Quantidade de caracteres")
+            print("N = Tamanho da senha")
+
+            print("\nExemplo:")
+
+            caracteres = 62
+            tamanho = 8
+
+            resultado = caracteres ** tamanho
+
+            print("62 elevado a 8 =", resultado)
+
+        elif opcao == "3":
+
+            print("Programa encerrado!")
+            break
+
+        else:
+
+            print("Opcao invalida! Tente novamente.")
+
+
+# Iniciando o programa
+menu()
